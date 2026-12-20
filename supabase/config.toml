@@ -1,0 +1,90 @@
+# Supabase CLI config (local dev + `supabase config push` to your project).
+# Security-relevant settings are commented. Mirror anything the CLI can't push
+# in Dashboard → Authentication (see README "Production checklist").
+project_id = "nestmate"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+# Cap rows returned by any single request.
+max_rows = 500
+
+[db]
+port = 54322
+major_version = 17
+
+[realtime]
+enabled = true
+
+[storage]
+enabled = true
+file_size_limit = "5MiB"
+
+[auth]
+enabled = true
+site_url = "https://your-app.vercel.app"
+# Only these may receive auth redirects (blocks open-redirect token theft).
+additional_redirect_urls = ["nestmate://verify", "https://your-app.vercel.app/admin"]
+# Short-lived access tokens (15 min); refresh tokens rotate on every use.
+jwt_expiry = 900
+enable_refresh_token_rotation = true
+# A refresh token reused after this many seconds revokes the whole session family.
+refresh_token_reuse_interval = 10
+enable_signup = true
+enable_anonymous_sign_ins = false
+enable_manual_linking = false
+minimum_password_length = 12
+password_requirements = "lower_upper_letters_digits_symbols"
+
+[auth.rate_limit]
+email_sent = 30
+sms_sent = 30
+anonymous_users = 0
+token_refresh = 150
+sign_in_sign_ups = 30
+token_verifications = 30
+
+[auth.email]
+enable_signup = true
+# Email changes must be confirmed on both the old and new address.
+double_confirm_changes = true
+enable_confirmations = true
+secure_password_change = true
+otp_length = 6
+otp_expiry = 600
+max_frequency = "60s"
+
+[auth.sms]
+# Phone is a verified second contact (added after sign-up), not a sign-in method.
+enable_signup = false
+enable_confirmations = true
+template = "Your Nestmate code is {{ .Code }}. Don't share it with anyone."
+max_frequency = "60s"
+
+[auth.sms.twilio]
+enabled = true
+account_sid = "env(TWILIO_ACCOUNT_SID)"
+message_service_sid = "env(TWILIO_MESSAGE_SERVICE_SID)"
+auth_token = "env(TWILIO_AUTH_TOKEN)"
+
+[auth.mfa]
+max_enrolled_factors = 10
+
+# Staff must use TOTP; the database rejects staff actions without aal2.
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[auth.sessions]
+# Force re-login after 30 days, or 7 days of inactivity (Pro plan feature).
+timebox = "720h"
+inactivity_timeout = "168h"
+
+# Bot protection for sign-up/OTP. Turn on once the app sends a captcha token
+# (e.g. Cloudflare Turnstile) with signInWithOtp.
+[auth.captcha]
+enabled = false
+provider = "turnstile"
+secret = "env(TURNSTILE_SECRET)"

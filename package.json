@@ -1,0 +1,19 @@
+{
+  "name": "nestmate",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "npm run test -w @nestmate/shared && npm run test:db",
+    "test:db": "bash supabase/tests/run.sh",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "web": "npm run dev -w @nestmate/web",
+    "mobile": "npm run start -w @nestmate/mobile",
+    "seed:gen": "tsx scripts/gen-seed-sql.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}
