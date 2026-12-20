@@ -10,14 +10,14 @@
   },
   "devDependencies": {
     "typescript": "^5.9.0",
-    "vitest": "^5.1.0",
-    "@supabase/supabase-js": "^2.119.0"
+    "vitest": "^5.1.2",
+    "@supabase/supabase-js": "^2.120.1"
   },
   "exports": {
     ".": "./src/index.ts",
     "./client": "./src/client/index.ts"
   },
   "peerDependencies": {
-    "@supabase/supabase-js": "^2.119.0"
+    "@supabase/supabase-js": "^2.120.1"
   }
 }
