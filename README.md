@@ -9,7 +9,7 @@ compatibility, private likes, and chat only after a mutual match.
   database**, synced live.
 - Trust by design: row-level security on every table, email + SMS verification, an optional **Stripe Identity** ID and
   live-selfie check (18+), staff tools that require MFA, and private photo storage with EXIF stripped.
-- TypeScript strict · 74 database security and seed checks · unit-tested compatibility logic · GitHub Actions CI.
+- TypeScript strict · 72 database security and seed checks · unit-tested compatibility logic · GitHub Actions CI.
 
 **One product, two apps, one dataset.** The web app and the iOS/Android app share the same
 data layer (`@nestmate/shared/client`) and the same Supabase database, so an account, its
@@ -74,7 +74,7 @@ npm run mobile     # Expo dev server
 Tests:
 ```bash
 npm test -w @nestmate/shared                                              # compatibility logic
-PGURL=postgres://postgres:postgres@localhost:5432/postgres npm run test:db  # 74 database security + seed checks
+PGURL=postgres://postgres:postgres@localhost:5432/postgres npm run test:db  # 72 database security + seed checks
 npm run seed:gen                                                         # regenerate seed.sql after editing sample people
 ```
 

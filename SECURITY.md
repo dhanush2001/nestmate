@@ -8,7 +8,7 @@ run rental scams, harass people, and escalate to staff powers.
 
 | Layer | What it enforces |
 |---|---|
-| **Postgres (Supabase) — source of truth** | Row-level security on every table, column-level grants, trust fields only writable by server code, rate limits in triggers, IAM permission checks with MFA. Tested by `supabase/tests/` (74 checks). |
+| **Postgres (Supabase) — source of truth** | Row-level security on every table, column-level grants, trust fields only writable by server code, rate limits in triggers, IAM permission checks with MFA. Tested by `supabase/tests/` (72 checks). |
 | **Next.js API (Vercel)** | Stripe Identity sessions + signed webhook, account deletion, admin endpoints. Validates every JWT with the auth server, requires `aal2` (MFA) for staff, validates input with zod, adds per-IP limits. |
 | **Shared data layer** | `@nestmate/shared/client`: the web and mobile apps run the same code against the same database, so the same rules apply on every platform. |
 | **Mobile app** | Encrypted session storage (AES key in iOS Keychain / Android Keystore), EXIF/GPS stripped from photos, scam-phrase warnings, report/block everywhere. The app is **not** trusted — every rule is enforced server-side. |
